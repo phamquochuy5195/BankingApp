@@ -105,7 +105,7 @@ public class AuthUserServiceImpl implements AuthUserService {
         AuthUser authUser = authUserRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Auth user not found"));
 
-        if (passwordEncoder.matches(request.getOldPassword(), authUser.getPassword())) {
+        if (!passwordEncoder.matches(request.getOldPassword(), authUser.getPassword())) {
             throw new RuntimeException("Old password is incorrect");
         }
 

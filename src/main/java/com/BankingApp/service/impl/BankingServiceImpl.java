@@ -58,7 +58,7 @@ public class BankingServiceImpl implements BankingService {
 
         //Balance calculation
         fromAccount.setBalance(fromAccount.getBalance().subtract(amount));
-        toAccount.setBalance(toAccount.getBalance().subtract(amount));
+        toAccount.setBalance(toAccount.getBalance().add(amount));
 
         accountRepository.save(fromAccount);
         accountRepository.save(toAccount);
@@ -118,6 +118,11 @@ public class BankingServiceImpl implements BankingService {
             account = optionalAccount.get();
         } else {
             throw new RuntimeException("Account not found");
+        }
+
+        //Check account balance
+        if(account.getBalance().compareTo(amount) < 0) {
+            throw new RuntimeException("Balance is insufficient");
         }
 
         //Balance withdraw calculation
